@@ -1,0 +1,2 @@
+{"id":"refund-json","require_json":true,"required_keys":["intent","action"],"expected_keywords":["refund"],"actual_output":"{\"intent\":\"refund\",\"action\":\"route_billing\"}","simulated_latency_ms":180}
+{"id":"status-json","require_json":true,"required_keys":["intent","action"],"expected_keywords":["status"],"actual_output":"{\"intent\":\"status\",\"action\":\"query_order\"}","simulated_latency_ms":195}

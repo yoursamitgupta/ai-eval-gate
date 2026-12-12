@@ -1,0 +1,3 @@
+min_accuracy: 0.85
+max_p95_ms: 1500
+judge_model: llama3.2

@@ -1,0 +1,39 @@
+name: 'AI Eval Regression Gate'
+description: 'Run golden-dataset AI evals (schema, policy rules, p95 latency, judge accuracy) and post a PR regression comment'
+inputs:
+  dataset:
+    description: 'Path to golden-dataset.jsonl'
+    required: false
+    default: 'examples/golden-dataset.jsonl'
+  config:
+    description: 'Path to eval-gate.yaml'
+    required: false
+    default: 'examples/eval-gate.yaml'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Run ai-eval-gate
+      shell: bash
+      run: |
+        PYTHONPATH="${{ github.action_path }}/src" python3 -m ai_eval_gate.cli gate \
+          --dataset "${{ inputs.dataset }}" \
+          --config "${{ inputs.config }}" \
+          --out eval-report.md
+    - name: Post PR Comment
+      if: always() && github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          if (fs.existsSync('eval-report.md')) {
+            const body = fs.readFileSync('eval-report.md', 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+          }

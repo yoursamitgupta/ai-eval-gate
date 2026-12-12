@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-eval-gate"
+version = "0.1.0"
+description = "Standalone GitHub Action and Python CLI for golden-dataset AI regression gating on Pull Requests"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Amit Kumar Gupta", email = "32707843+yoursamitgupta@users.noreply.github.com" }
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ai-eval-gate = "ai_eval_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
