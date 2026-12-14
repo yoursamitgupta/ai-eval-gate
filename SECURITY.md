@@ -6,4 +6,4 @@
 - **Opt-in LLM-as-a-judge:** External/local Ollama judge calls occur only when explicitly configured in `eval-gate.yaml`.
 
 ## Reporting a Vulnerability
-Report security issues privately to **amitgupta.tci@gmail.com** (48-hour acknowledgment SLA).
+Report security issues privately to **32707843+yoursamitgupta@users.noreply.github.com** (48-hour acknowledgment SLA).
